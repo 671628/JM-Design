@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JM Design | Planners e Convites</title>
+<style>
+:root{--blue:#1769d2;--navy:#12345a;--pale:#eef5ff;--ink:#172b45;--muted:#61738a}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 Arial,sans-serif;color:var(--ink)}
+header{border-bottom:1px solid #e7edf5;background:white}.nav,.wrap{max-width:1080px;margin:auto;padding:18px 22px}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:18px}.logo{font-size:22px;font-weight:800;color:var(--blue)}
+a{color:var(--blue)}.nav a{margin-left:16px;text-decoration:none;color:var(--navy);font-weight:bold}
+.hero{background:linear-gradient(120deg,#f2f7ff,#e4efff);padding:65px 0}.hero h1{font-size:clamp(34px,5vw,56px);line-height:1.1;color:var(--navy);max-width:700px}
+.hero p,.muted{color:var(--muted)}.btn{display:inline-block;background:var(--blue);color:white;text-decoration:none;border:0;border-radius:9px;padding:12px 18px;font-weight:bold;cursor:pointer}
+section{padding:42px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.product,.contact{border:1px solid #e4ebf4;border-radius:15px;padding:22px;box-shadow:0 8px 24px #173b6410}
+.symbol{font-size:27px;background:var(--pale);border-radius:12px;width:48px;height:48px;display:grid;place-items:center}
+h2,h3{color:var(--navy)}.price{color:var(--blue);font-weight:bold}
+#contato{background:#f7faff}.contact{max-width:720px;background:white}
+label{display:block;font-weight:bold;margin:12px 0 5px}input,textarea{width:100%;padding:12px;border:1px solid #cbd7e6;border-radius:8px;font:inherit}
+textarea{min-height:120px}.hint{font-size:14px;color:var(--muted)}
+footer{text-align:center;padding:24px;border-top:1px solid #e7edf5;color:var(--muted)}
+@media(max-width:600px){.nav{align-items:flex-start;flex-direction:column}.nav a{margin:0 12px 0 0}}
+</style></head><body>
+<header><div class="nav"><div class="logo">JM DESIGN</div><nav><a href="#produtos">Produtos</a><a href="#sobre">Sobre</a><a href="#contato">Contato</a></nav></div></header>
+<div class="hero"><div class="wrap"><h1>Ideias bonitas para organizar e celebrar.</h1><p>Planners digitais e convites personalizados com visual moderno e caprichado.</p><a class="btn" href="#produtos">Conheça os produtos</a></div></div>
+<section id="produtos"><div class="wrap"><h2>Nossos produtos</h2><p class="muted">Escolha um modelo e peça sua personalização.</p><div class="grid">
+<article class="product"><div class="symbol">🗓️</div><h3>Planner semanal</h3><p>Organize tarefas e compromissos.</p><p class="price">A partir de R$ 5,00</p><a class="btn" href="#contato" data-product="Planner semanal">Tenho interesse</a></article>
+<article class="product"><div class="symbol">📚</div><h3>Planner de estudos</h3><p>Organize matérias e datas importantes.</p><p class="price">A partir de R$ 7,00</p><a class="btn" href="#contato" data-product="Planner de estudos">Tenho interesse</a></article>
+<article class="product"><div class="symbol">✨</div><h3>Kit de planners</h3><p>Um conjunto para planejar sua rotina.</p><p class="price">A partir de R$ 12,00</p><a class="btn" href="#contato" data-product="Kit de planners">Tenho interesse</a></article>
+<article class="product"><div class="symbol">🎂</div><h3>Convite de aniversário</h3><p>Convite digital personalizado.</p><p class="price">A partir de R$ 8,00</p><a class="btn" href="#contato" data-product="Convite de aniversário">Tenho interesse</a></article>
+<article class="product"><div class="symbol">🎉</div><h3>Convite para eventos</h3><p>Um convite especial para sua ocasião.</p><p class="price">Sob consulta</p><a class="btn" href="#contato" data-product="Convite para eventos">Tenho interesse</a></article>
+<article class="product"><div class="symbol">💙</div><h3>Convite personalizado</h3><p>Conte sua ideia para criarmos seu modelo.</p><p class="price">Sob consulta</p><a class="btn" href="#contato" data-product="Convite personalizado">Tenho interesse</a></article>
+</div></div></section>
+<section id="sobre"><div class="wrap"><h2>Sobre a JM Design</h2><p class="muted">Criamos planners e convites digitais com visual moderno, simples e caprichado.</p></div></section>
+<section id="contato"><div class="wrap"><h2>Fale com a gente</h2><p class="muted">Preencha a mensagem. Seu aplicativo de e-mail será aberto com o texto pronto para enviar.</p>
+<div class="contact"><form id="emailForm">
+<label for="nome">Seu nome</label><input id="nome" required placeholder="Seu nome">
+<label for="email">Seu e-mail</label><input id="email" type="email" required placeholder="voce@exemplo.com">
+<label for="mensagem">Sua mensagem</label><textarea id="mensagem" required placeholder="Conte o que você gostaria de encomendar..."></textarea>
+<button class="btn" type="submit">Abrir e-mail para enviar</button>
+<p class="hint">O aplicativo de e-mail abre com os dados preenchidos. Você ainda precisa apertar “Enviar” nele.</p>
+</form></div></div></section>
+<footer>© 2026 JM Design · Planners e convites digitais</footer>
+<script>
+document.querySelectorAll('[data-product]').forEach(a=>a.addEventListener('click',()=>{document.getElementById('mensagem').value='Olá! Tenho interesse em: '+a.dataset.product+'. Gostaria de saber mais.';}));
+document.getElementById('emailForm').addEventListener('submit',e=>{
+e.preventDefault();
+const nome=document.getElementById('nome').value.trim(), email=document.getElementById('email').value.trim(), msg=document.getElementById('mensagem').value.trim();
+const subject=encodeURIComponent('Contato pelo site JM Design');
+const body=encodeURIComponent('Nome: '+nome+'\nE-mail para resposta: '+email+'\n\nMensagem:\n'+msg);
+window.location.href='mailto:joaomig.2611@gmail.com?subject='+subject+'&body='+body;
+});
+</script></body></html>
